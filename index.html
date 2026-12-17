@@ -1,177 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Study IQ — Portals</title>
-  <link rel="icon" href="logo.png" type="image/png" />
-  <style>
-    /* Background Gradient */
-    body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
-      font-family: 'Poppins', sans-serif;
-      color: white;
-      overflow: hidden;
-    }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Study IQ — Portals</title>
+<meta name="description" content="Study IQ portals — choose V1 or V2." />
+<meta name="theme-color" content="#070b14" />
+<link rel="icon" href="logo.png" type="image/png" />
+<link rel="apple-touch-icon" href="logo.png" />
+<style>
+  :root {
+    --ink: #eef3fb;
+    --dim: #8fa2bd;
+    --blue: #3b82f6;
+    --orange: #f59e0b;
+    --line: rgba(59, 130, 246, .18);
+    --card: rgba(255, 255, 255, .045);
+  }
 
-    /* Floating neon animation */
-    .glow-bg {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      background: radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.3), transparent 60%),
-                  radial-gradient(circle at 80% 70%, rgba(255, 0, 255, 0.25), transparent 60%);
-      animation: moveGlow 8s infinite alternate ease-in-out;
-      filter: blur(80px);
-      z-index: 0;
-    }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100%; }
 
-    @keyframes moveGlow {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(20px, -20px); }
-    }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 620px at 50% -12%, rgba(59, 130, 246, .22), transparent 65%),
+      radial-gradient(700px 520px at 100% 105%, rgba(245, 158, 11, .10), transparent 60%),
+      linear-gradient(180deg, #070b14 0%, #0b1220 55%, #05080f 100%);
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 26px 18px 34px;
+    overflow-x: hidden;
+  }
 
-    .brand-logo {
-      width: 108px; height: 108px; object-fit: contain; display: block;
-      margin: 0 auto 14px;
-      filter: drop-shadow(0 8px 24px rgba(37, 99, 235, .45));
-      animation: floaty 5s ease-in-out infinite;
-    }
-    @keyframes floaty {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(59, 130, 246, .05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, .05) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(circle at 50% 26%, #000 0%, transparent 74%);
+    -webkit-mask-image: radial-gradient(circle at 50% 26%, #000 0%, transparent 74%);
+  }
 
-    .container {
-      z-index: 2;
-      text-align: center;
-      background: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(10px);
-      padding: 40px 30px;
-      border-radius: 20px;
-      box-shadow: 0 0 25px rgba(0, 255, 255, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
+  .shell { position: relative; z-index: 1; width: 100%; max-width: 520px; }
 
-    h2 {
-      font-size: 26px;
-      margin-bottom: 30px;
-      text-shadow: 0 0 10px cyan, 0 0 20px cyan;
-    }
+  .hero { text-align: center; margin-bottom: 24px; }
 
-    /* Button Grid */
-    .button-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 15px;
-    }
+  .logo-wrap { position: relative; width: 134px; height: 134px; margin: 0 auto 14px; display: grid; place-items: center; }
+  .logo-wrap::before {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, .35), transparent 70%);
+    filter: blur(8px);
+  }
+  .logo {
+    width: 118px; height: 118px; object-fit: contain; position: relative;
+    filter: drop-shadow(0 10px 30px rgba(59, 130, 246, .35));
+    animation: floaty 5s ease-in-out infinite;
+  }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-    /* Neon Button Styling */
-    .neon-btn {
-      position: relative;
-      display: inline-block;
-      padding: 14px 22px;
-      font-size: 16px;
-      color: white;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      background: transparent;
-      border: 2px solid;
-      border-image: linear-gradient(90deg, cyan, magenta) 1;
-      border-radius: 10px;
-      cursor: pointer;
-      overflow: hidden;
-      transition: all 0.3s ease;
-      text-shadow: 0 0 5px cyan;
-      box-shadow: 0 0 15px rgba(0,255,255,0.4);
-    }
+  h1 {
+    font-size: clamp(24px, 6.5vw, 30px); font-weight: 800; letter-spacing: -.02em;
+    background: linear-gradient(92deg, #ffffff 0%, #9ec5ff 55%, #f59e0b 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { margin-top: 6px; font-size: 13px; color: var(--dim); }
 
-    /* Sharp inner glow & animation */
-    .neon-btn::before {
-      content: "";
-      position: absolute;
-      top: -2px;
-      left: -2px;
-      right: -2px;
-      bottom: -2px;
-      background: linear-gradient(90deg, #00e5ff, #ff00ff, #00e5ff);
-      z-index: -1;
-      filter: blur(8px);
-      opacity: 0.9;
-      animation: neonFlow 3s linear infinite;
-      border-radius: 12px;
-    }
+  .portals { display: grid; gap: 12px; }
 
-    @keyframes neonFlow {
-      0% { filter: hue-rotate(0deg); }
-      100% { filter: hue-rotate(360deg); }
-    }
+  .portal {
+    display: flex; align-items: center; gap: 14px; padding: 15px 16px;
+    border-radius: 20px; background: var(--card); border: 1px solid var(--line);
+    color: inherit; text-decoration: none; position: relative; overflow: hidden;
+    cursor: pointer;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    opacity: 0; transform: translateY(14px);
+  }
+  .portal::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(220px 90px at 0% 50%, var(--glow, transparent), transparent 70%);
+    opacity: .9;
+  }
+  .portal.in { animation: rise .5s cubic-bezier(.2,.8,.25,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .portal:active { transform: scale(.985); }
+  .portal:hover { background: rgba(255,255,255,.075); border-color: rgba(59,130,246,.42); }
 
-    .neon-btn:hover {
-      transform: scale(1.08);
-      box-shadow: 0 0 25px cyan, 0 0 50px magenta;
-      color: #fff;
-    }
+  .chip {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 13px;
+    display: grid; place-items: center; font-size: 12px; font-weight: 800;
+    color: var(--tint, #fff);
+    background: color-mix(in srgb, var(--tint, #fff) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tint, #fff) 34%, transparent);
+    z-index: 1;
+  }
 
-    /* Glow pulse while idle */
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 15px cyan, 0 0 30px magenta; }
-      50% { box-shadow: 0 0 25px magenta, 0 0 40px cyan; }
-    }
-    .neon-btn {
-      animation: pulse 3s infinite;
-    }
+  .texts { display: flex; flex-direction: column; gap: 2px; min-width: 0; z-index: 1; }
+  .label { font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; }
 
-    /* Footer */
-    .footer {
-      margin-top: 50px;
-      font-size: 15px;
-      color: #ccc;
-      text-shadow: 0 0 10px cyan;
-    }
+  .chev { margin-left: auto; font-size: 24px; line-height: 1; color: var(--dim); z-index: 1; }
 
-    .footer span {
-      color: #ff006e;
-      animation: heartbeat 1.5s infinite;
-    }
+  .foot {
+    margin-top: 26px; text-align: center; font-size: 12.5px; color: #6b7f99;
+    display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+  }
+  .heart {
+    display: inline-block; transform-origin: center;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%   { transform: scale(1); }
+    14%  { transform: scale(1.32); }
+    28%  { transform: scale(1); }
+    42%  { transform: scale(1.22); }
+    56%  { transform: scale(1); }
+    100% { transform: scale(1); }
+  }
 
-    @keyframes heartbeat {
-      0%, 20%, 40%, 60%, 80%, 100% { transform: scale(1); }
-      30%, 50%, 70% { transform: scale(1.3); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
     }
-
-    /* Responsive */
-    @media (min-width: 700px) {
-      .button-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-      }
-    }
-  </style>
+    .portal { opacity: 1; transform: none; }
+  }
+</style>
 </head>
 <body>
-  <div class="glow-bg"></div>
 
-  <div class="container">
-    <img src="logo.png" alt="Study IQ" class="brand-logo" />
-    <h2>Study IQ</h2>
+  <main class="shell">
+    <header class="hero">
+      <div class="logo-wrap">
+        <img class="logo" src="logo.png" alt="Study IQ logo" />
+      </div>
+      <h1>Study IQ</h1>
+      <p class="sub">Choose a portal to continue</p>
+    </header>
 
-    <div class="button-grid">
-      <button class="neon-btn" onclick="window.open('https://runx.codexstudy.us.ci/iq/','_blank')">STUDYIQ V1</button>
-      <button class="neon-btn" onclick="window.open('https://studyiq.streamfiles.eu.org/#/','_blank')">STUDYIQ V2</button>
-    </div>
-  </div>
+    <nav class="portals">
+      <div class="portal" style="--tint:#3b82f6; --glow:rgba(59,130,246,.16)"
+           role="link" tabindex="0"
+           onclick="window.open('https://runx.codexstudy.us.ci/iq/','_blank')">
+        <span class="chip">V1</span>
+        <span class="texts"><span class="label">Study IQ V1</span></span>
+        <span class="chev" aria-hidden="true">&rsaquo;</span>
+      </div>
 
-  <div class="footer">
-    Share If You <span>❤️</span> by <b>Our Work 😊</b>
-  </div>
+      <div class="portal" style="--tint:#f59e0b; --glow:rgba(245,158,11,.16)"
+           role="link" tabindex="0"
+           onclick="window.open('https://studyiq.streamfiles.eu.org/#/','_blank')">
+        <span class="chip">V2</span>
+        <span class="texts"><span class="label">Study IQ V2</span></span>
+        <span class="chev" aria-hidden="true">&rsaquo;</span>
+      </div>
+    </nav>
+
+    <p class="foot">
+      Share if you <span class="heart" aria-label="love">❤️</span> our work
+    </p>
+  </main>
+
+<script>
+  (function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.portal'));
+    cards.forEach(function (el, i) {
+      setTimeout(function () { el.classList.add('in'); }, 80 + i * 90);
+    });
+  })();
+</script>
 </body>
 </html>
